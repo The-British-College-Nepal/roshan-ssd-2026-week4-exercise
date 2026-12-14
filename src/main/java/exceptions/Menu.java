@@ -1,12 +1,11 @@
-
 package exceptions;
 
 /**
  * A Menu class which handles menu selection and validation.
  *
- * In Step 3, this class validates menu options between 1 and 3.
+ * Validates menu options between 1 and 3.
  *
- * @author mdixon
+ * @author Roshan Rokaya
  * @see InvalidOptionException
  */
 public class Menu {
@@ -14,43 +13,43 @@ public class Menu {
     /**
      * Displays a selected menu option.
      *
-     * @param opt the option selected.
-     * @throws InvalidOptionException if the given option is outside 1..3.
+     * @param option the selected menu option
+     * @throws InvalidOptionException if the option is outside 1 to 3
      */
-    public void displayMenuOption(int opt) throws InvalidOptionException {
+    public void displayMenuOption(int option)
+            throws InvalidOptionException {
 
-        if (opt < 1 || opt > 3) {
+        if (option < 1 || option > 3) {
             throw new InvalidOptionException(
                     "The option must be between 1 and 3"
             );
         }
 
-        System.out.println("Menu option " + opt + " selected");
+        System.out.println("Menu option " + option + " selected");
     }
 
     /**
      * Parses and displays an option from text input.
      *
-     * @param optStr the string representation of the option.
-     * @throws InvalidOptionException if the string is non-numeric
-     *                                 or outside 1..3.
+     * @param input the user's input
+     * @throws InvalidOptionException if the input is invalid
      */
-    public void selectOption(String optStr) throws InvalidOptionException {
+    public void selectOption(String input)
+            throws InvalidOptionException {
 
-        if (optStr == null || optStr.trim().isEmpty()) {
+        if (input == null || input.trim().isEmpty()) {
             throw new InvalidOptionException(
-                    "Menu option cannot be empty or null"
+                    "Please enter a valid numeric option"
             );
         }
 
         try {
-            int opt = Integer.parseInt(optStr.trim());
-
-            displayMenuOption(opt);
+            int option = Integer.parseInt(input.trim());
+            displayMenuOption(option);
 
         } catch (NumberFormatException e) {
             throw new InvalidOptionException(
-                    "Menu option must be a valid integer: " + optStr, e
+                    "Please enter a valid numeric option", e
             );
         }
     }
