@@ -12,7 +12,8 @@ public class ArrayProcessor {
      * Returns the length of an array.
      *
      * @param a the array to check
-     * @return 0 if the array is null, otherwise its length
+     * @return 0 if the array is null,
+     *         otherwise the actual array length
      */
     public int getArrayLength(Object[] a) {
 
