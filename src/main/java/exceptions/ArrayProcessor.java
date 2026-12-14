@@ -2,17 +2,17 @@
 package exceptions;
 
 /**
- * Processes arrays and provides information about them.
+ * Processes arrays using defensive programming.
  *
  * @author Roshan Rokaya
  */
 public class ArrayProcessor {
 
     /**
-     * Returns the length of the given array.
+     * Returns the length of an array.
      *
      * @param a the array to check
-     * @return the length of the array, or 0 if the array is null
+     * @return 0 if the array is null, otherwise its length
      */
     public int getArrayLength(Object[] a) {
 
