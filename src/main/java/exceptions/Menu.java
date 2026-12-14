@@ -1,9 +1,13 @@
+
 package exceptions;
 
 /**
- * Handles menu options and validates user input.
+ * A Menu class which handles menu selection and validation.
+ *
+ * Validates menu options between 1 and 3.
  *
  * @author Roshan Rokaya
+ * @see InvalidOptionException
  */
 public class Menu {
 
@@ -26,7 +30,7 @@ public class Menu {
     }
 
     /**
-     * Validates and processes a string menu option.
+     * Parses and displays an option from text input.
      *
      * @param input the user's input
      * @throws InvalidOptionException if the input is invalid
@@ -42,11 +46,8 @@ public class Menu {
 
         try {
             int option = Integer.parseInt(input.trim());
-
             displayMenuOption(option);
-
         } catch (NumberFormatException e) {
-
             throw new InvalidOptionException(
                     "Please enter a valid numeric option", e
             );
