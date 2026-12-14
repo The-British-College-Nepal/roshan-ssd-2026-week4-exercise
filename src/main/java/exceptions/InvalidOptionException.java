@@ -2,14 +2,15 @@
 package exceptions;
 
 /**
- * Custom exception for invalid menu options.
+ * Custom checked exception thrown when an invalid
+ * menu choice is submitted.
  *
  * @author Sudan Pudasaini
  */
 public class InvalidOptionException extends Exception {
 
     /**
-     * Default constructor.
+     * Default no-argument constructor.
      */
     public InvalidOptionException() {
         super();
@@ -25,7 +26,7 @@ public class InvalidOptionException extends Exception {
     }
 
     /**
-     * Constructor with a message and original cause.
+     * Constructor with a message and nested cause.
      *
      * @param message the exception message
      * @param cause the original cause
