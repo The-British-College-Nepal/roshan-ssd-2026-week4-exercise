@@ -1,3 +1,4 @@
+
 package exceptions;
 
 /**
@@ -46,7 +47,6 @@ public class Menu {
         try {
             int option = Integer.parseInt(input.trim());
             displayMenuOption(option);
-
         } catch (NumberFormatException e) {
             throw new InvalidOptionException(
                     "Please enter a valid numeric option", e

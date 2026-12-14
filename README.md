@@ -3,121 +3,70 @@
 **The British College (Leeds Beckett University) · Sudan Pudasaini**
 
 ```
-Progress: [██████░░░░░░░░░░░░] Step 1 of 3 (In Progress)
+Progress: [██████████████████] Step 3 of 3 (In Progress)
 ```
 
 ---
 
-> [!IMPORTANT]
-> ### 🏷️ Repository Creation & Naming Convention
-> Before writing any code, you must create your own copy of this lab repository:
-> 1. Click the green **"Use this template"** ➡️ **"Create a new repository"** button at the top right of this page (or click **Fork**).
-> 2. **Owner:** Select **`The-British-College-Nepal`** (or your own GitHub account).
-> 3. **Repository Name:** You **MUST** strictly follow this exact naming format:
->    ```text
->    <your-name>-ssd-2026-week4-exercise
->    ```
->    * ✅ **Correct Examples:**
->      * `sudan-ssd-2026-week4-exercise`
->      * `crystal-ssd-2026-week4-exercise`
->      * `garima-ssd-2026-week4-exercise`
->      * `sujal-ssd-2026-week4-exercise`
->      * `roshan-ssd-2026-week4-exercise`
->    * ❌ **Incorrect Examples:** `week4`, `my-lab4`, `exercise4`, `ExceptionsLab`.
-> 4. **Visibility:** Select **Public**.
-> 5. Click **"Create repository"**.
-> 6. Clone your newly created repository to your laptop/lab machine:
->    ```bash
->    git clone https://github.com/The-British-College-Nepal/<your-name>-ssd-2026-week4-exercise.git
->    cd <your-name>-ssd-2026-week4-exercise
->    ```
+## 🎉 Step 2 Completed!
+Outstanding! You built a robust, documented checked exception with support for message descriptions and nested exception chaining.
 
 ---
 
-## 🎯 Welcome to Your Week 4 Interactive Lab!
+## 🌿 Branching for Step 3
 
-Welcome! In software engineering, writing code that runs smoothly on the "happy path" is only half the battle. Professional software must be **robust, fault-tolerant, and defensive**—surviving unexpected user inputs, corrupted network packets, and missing files without crashing.
-
-In this interactive lab, you will explore the Java Exception handling framework:
-1. **Analyze and eliminate an egregious anti-pattern:** using exceptions for normal loop termination.
-2. **Build custom domain-specific checked exceptions:** extending `Exception` with full message passing and cause chaining.
-3. **Enforce contracts with `throw` and `throws`:** validating business bounds and catching exceptions defensively.
-
-Just like GitHub Skills:
-1. You work on your dedicated feature branch.
-2. Verify your code with JUnit 5 unit tests locally.
-3. Merge your branch into `main` and push to GitHub.
-4. GitHub Actions automatically tests your code.
-5. When your tests pass, **this README automatically updates to reveal Step 2!**
-
----
-
-## 🌿 The Git Branching Rule for Week 4
-
-> [!IMPORTANT]
-> ### 📢 In-Lab Policy: Work in a Feature Branch!
-> Never commit directly to `main`. Create an isolated feature branch for Step 1, verify your tests locally, and merge into `main` only when ready.
-
-Open your terminal inside your cloned repository and switch to a new branch (or run `./start_exercise.sh`):
+Create your feature branch for Step 3:
 
 ```bash
-# 1. Ensure your local main is up to date
 git checkout main
 git pull origin main
-
-# 2. Create and switch to your Step 1 feature branch
-git checkout -b feature/step1-array-processor
-
-# 3. Confirm you are on your new branch (look for the * asterisk)
-git branch
+git checkout -b feature/step3-menu-validation
 ```
 
 ---
 
-## 📝 Step 1: Eliminating the Loop Exception Anti-Pattern
+## 📝 Step 3: Menu Validation, Contract Enforcement & Defensive Caller
 
-Open [`src/main/java/exceptions/ArrayProcessor.java`](src/main/java/exceptions/ArrayProcessor.java) in your IDE.
+Now you will wire `InvalidOptionException` into a business component: the `Menu` class.
 
-Look at the initial implementation of `getArrayLength`:
+Open [`src/main/java/exceptions/Menu.java`](src/main/java/exceptions/Menu.java).
 
-```java
-public int getArrayLength(Object[] a) {
-    int count = 0;
-    try {
-        while (true) {
-            Object t = a[count];
-            count++;
-        }
-    } catch (Exception e) {
-        // Anti-pattern: used to find end of array!
-    }
-    return count;
-}
-```
+### Your Step 3 Tasks:
 
-### Why is this code considered a severe defect?
-1. **Extreme Performance Penalty:** Constructing an exception object causes the JVM to capture the entire execution call stack frame by frame. Running this in a loop can be **up to 100x slower** than standard iteration.
-2. **Masks Real Bugs:** If `a` is `null`, accessing `a[count]` throws a `NullPointerException`. The catch block swallows it silently, giving the caller a fake count of `0` instead of alerting them to the null state!
-3. **Violates Software Conventions:** Exceptions should represent *exceptional conditions*, never everyday control flow iteration.
+1. **Implement `displayMenuOption(int opt)`:**
+   * Method signature must declare `throws InvalidOptionException`:
+     ```java
+     public void displayMenuOption(int opt) throws InvalidOptionException
+     ```
+   * Validate the input option. Valid options are between `1` and `3` inclusive (`1`, `2`, `3`).
+   * If `opt < 1 || opt > 3`:
+     ```java
+     throw new InvalidOptionException("The option must be between 1 and 3");
+     ```
+   * If valid, print to standard output:
+     ```java
+     System.out.println("Menu option " + opt + " selected");
+     ```
 
-### Your Step 1 Tasks:
-1. **Refactor `getArrayLength(Object[] a)`:**
-   * Remove the `while (true)` loop and the `try-catch` block entirely.
-   * If `a` is `null`, defensively return `0`.
-   * Otherwise, return `a.length`.
-2. **Verify locally:**
+2. **Inspect and Test `selectOption(String optStr)`:**
+   * Review how `selectOption` wraps `Integer.parseInt` in a `try-catch (NumberFormatException e)` block and rethrows it as an `InvalidOptionException` with the original exception chained as the cause.
+
+3. **Run the Defensive `Driver.java`:**
+   * Open [`src/main/java/exceptions/Driver.java`](src/main/java/exceptions/Driver.java).
+   * Run `Driver.main()` to observe defensive `try-catch-finally` handling invalid options without crashing the program.
+
+4. **Verify all tests locally:**
    ```bash
-   mvn test -Dtest=Step1ArrayProcessorTest
+   mvn test
    ```
-3. **Commit, Merge & Push:**
+   All tests in `Step1ArrayProcessorTest`, `Step2CustomExceptionTest`, and `Step3MenuValidationTest` must pass!
+
+5. **Commit, Merge & Push:**
    ```bash
-   git add src/main/java/exceptions/ArrayProcessor.java
-   git commit -m "refactor: eliminate loop exception anti-pattern in ArrayProcessor"
+   git add src/main/java/exceptions/Menu.java
+   git commit -m "feat: enforce option bounds validation with InvalidOptionException"
    git checkout main
-   git merge feature/step1-array-processor
+   git merge feature/step3-menu-validation
    git push origin main
    ```
-4. Once pushed, check your GitHub Actions tab. When tests pass, pull `main` locally to see **Step 2**!
-   ```bash
-   git pull origin main
-   ```
+6. Check your GitHub Actions tab. When tests pass, you will receive your **Lab 4 Completion Badge**!

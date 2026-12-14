@@ -2,22 +2,18 @@
 package exceptions;
 
 /**
- * ArrayProcessor provides array manipulation methods.
- *
- * This class demonstrates clean and defensive Java programming
- * by avoiding exceptions for normal loop control.
+ * Processes arrays using defensive programming.
  *
  * @author Roshan Rokaya
  */
 public class ArrayProcessor {
 
     /**
-     * Gets the length of the given array.
+     * Returns the length of an array.
      *
-     * Returns 0 if the array is null.
-     *
-     * @param a the array for which the length is required
-     * @return the length of the array, or 0 if the array is null
+     * @param a the array to check
+     * @return 0 if the array is null,
+     *         otherwise the actual array length
      */
     public int getArrayLength(Object[] a) {
 
